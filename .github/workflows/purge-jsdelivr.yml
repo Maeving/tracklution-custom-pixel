@@ -1,0 +1,14 @@
+name: Purge jsDelivr cache
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - tracklution-pixel-code.js
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge jsDelivr cache for tracklution-pixel-code.js
+        run: curl -sf "https://purge.jsdelivr.net/gh/Maeving/tracklution-custom-pixel@main/tracklution-pixel-code.js"
